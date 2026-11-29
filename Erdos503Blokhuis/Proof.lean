@@ -359,13 +359,12 @@ decreasing_by simpa using hlt
 end Blokhuis
 
 open scoped EuclideanGeometry in
-theorem erdos_503_upper_bound_proved (n : ℕ) :
-    ∀ m ∈ {(A.ncard) | (A : Set (ℝ^n)) (hA : A.IsIsosceles)}, m ≤ (n + 2).choose 2 := by
+theorem erdos_503_finite_and_card_le (n : ℕ) (A : Set (ℝ^n)) (hA : A.IsIsosceles) :
+    A.Finite ∧ A.ncard ≤ (n + 2).choose 2 := by
   classical
-  rintro m ⟨A, hA, rfl⟩
-  by_cases h : A.Finite
-  · let := h.fintype
-    have ht : Blokhuis.Triangle (Subtype.val : A → _) := by
+  have hfin : ∀ S : Finset (ℝ^n), (S : Set (ℝ^n)) ⊆ A → S.card ≤ (n + 2).choose 2 := by
+    intro S hSA
+    have ht : Blokhuis.Triangle (Subtype.val : S → _) := by
       intro i j k
       rcases eq_or_ne i j with rfl | hij
       · exact Or.inr (Or.inl (dist_comm ..))
@@ -373,8 +372,22 @@ theorem erdos_503_upper_bound_proved (n : ℕ) :
       · exact Or.inr (Or.inr (dist_comm ..))
       rcases eq_or_ne i k with rfl | hik
       · exact Or.inl (dist_comm ..)
-      exact hA.2 i.2 j.2 k.2 (Subtype.val_injective.ne hij)
+      exact hA.2 (hSA i.2) (hSA j.2) (hSA k.2) (Subtype.val_injective.ne hij)
         (Subtype.val_injective.ne hjk) (Subtype.val_injective.ne hik)
     simpa [Blokhuis.capacity] using
-      (Blokhuis.bound (Subtype.val : A → _) Subtype.val_injective ht).1
-  · simp [Set.Infinite.ncard h]
+      (Blokhuis.bound (Subtype.val : S → _) Subtype.val_injective ht).1
+  have hAfin : A.Finite := by
+    by_contra hinf
+    obtain ⟨S, hSA, hScard⟩ :=
+      Set.Infinite.exists_subset_card_eq hinf ((n + 2).choose 2 + 1)
+    have := hfin S hSA
+    omega
+  refine ⟨hAfin, ?_⟩
+  have hle := hfin hAfin.toFinset (by simp)
+  simpa [Set.ncard_eq_toFinset_card A hAfin] using hle
+
+open scoped EuclideanGeometry in
+theorem erdos_503_upper_bound_proved (n : ℕ) :
+    ∀ m ∈ {(A.ncard) | (A : Set (ℝ^n)) (hA : A.IsIsosceles)}, m ≤ (n + 2).choose 2 := by
+  rintro m ⟨A, hA, rfl⟩
+  exact (erdos_503_finite_and_card_le n A hA).2

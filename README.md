@@ -2,13 +2,13 @@
 
 A complete, sorry-free Lean 4 (`v4.35.0-rc2` / Mathlib `v4.35.0-rc2`) formalization of **Aart Blokhuis's Theorem (1984)** for Erdős Problem 503:
 
-> **Theorem (`Erdos503.erdos_503.variants.upper_bound`).**
-> For every $n \in \mathbb{N}$ and every isosceles subset $A \subseteq \mathbb{R}^n$ (nonempty, with every three distinct points determining an isosceles triangle),
+> **Theorems (`Erdos503.erdos_503_finite_and_upper_bound`, `Erdos503.erdos_503.variants.upper_bound`).**
+> For every $n \in \mathbb{N}$ and every isosceles subset $A \subseteq \mathbb{R}^n$ (nonempty, with every three distinct points determining an isosceles triangle), $A$ is **finite** and satisfies
 > $$|A| \le \binom{n + 2}{2}.$$
 
 ## Exact Upstream Correspondence
 
-`Challenge.lean` reproduces `Set.Triplewise`, `IsIsosceles`, `Set.IsIsosceles`, and `Erdos503.erdos_503.variants.upper_bound` verbatim in namespace and type from [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/ErdosProblems/503.lean).
+`Challenge.lean` reproduces `Set.Triplewise`, `IsIsosceles`, `Set.IsIsosceles`, and `Erdos503.erdos_503.variants.upper_bound` verbatim in namespace and type from [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/ErdosProblems/503.lean), and pairs it with `Erdos503.erdos_503_finite_and_upper_bound` explicitly proving `A.Finite ∧ A.ncard ≤ (n + 2).choose 2` (so the bound does not rely on `Set.ncard = 0` for infinite sets).
 
 ## Proof Architecture (`Erdos503Blokhuis/Proof.lean`, 352 lines)
 

@@ -2,7 +2,8 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "Erdos503.erdos_503.variants.upper_bound"
+    "Erdos503.erdos_503.variants.upper_bound",
+    "Erdos503.erdos_503_finite_and_upper_bound"
   ],
   "permitted_axioms": [
     "propext",

@@ -6,9 +6,11 @@ project:
   description: >-
     A complete, sorry-free Lean 4 / Mathlib formalization of A. Blokhuis's (1984) upper bound
     for Erdős Problem 503: every isosceles subset A of R^n (where every three distinct points
-    form an isosceles triangle) has cardinality at most (n + 2).choose 2. This matches
-    Set.Triplewise, IsIsosceles, Set.IsIsosceles, and Erdos503.erdos_503.variants.upper_bound
-    from google-deepmind/formal-conjectures verbatim in namespace and type. The 352-line proof
+    form an isosceles triangle) is finite and has cardinality at most (n + 2).choose 2.
+    Provides both the verbatim upstream statement Erdos503.erdos_503.variants.upper_bound from
+    google-deepmind/formal-conjectures and the strengthened companion theorem
+    Erdos503.erdos_503_finite_and_upper_bound explicitly proving A.Finite alongside
+    A.ncard <= (n + 2).choose 2 (without relying on Set.ncard = 0 for infinite sets). The proof
     combines a quadratic-moment linear-independence bound for Euclidean and spherical two-distance
     sets with Gallai's (1967) theorem on rainbow-triangle-free edge colorings and induction on
     cardinality via orthogonal direction subspaces and cospherical homogeneous blocks.
@@ -73,9 +75,10 @@ related_formalizations:
 
 status:
   scope: >-
-    Proves Erdos503.erdos_503.variants.upper_bound in full for all n : Nat without sorry,
-    native_decide, or custom axioms: every isosceles subset A of R^n satisfies
-    A.ncard <= (n + 2).choose 2.
+    Proves both Erdos503.erdos_503_finite_and_upper_bound (establishing A.Finite and
+    A.ncard <= (n + 2).choose 2 for every isosceles set A in R^n) and the verbatim upstream
+    statement Erdos503.erdos_503.variants.upper_bound for all n : Nat without sorry,
+    native_decide, or custom axioms.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -133,8 +136,16 @@ alignment:
       note: >-
         Exact type signature and declaration name of Erdos503.erdos_503.variants.upper_bound from
         FormalConjectures/ErdosProblems/503.lean at commit
-        f606af160664c5a10952e9a957b100a1cd45bbeb; proved unconditionally using only
-        [propext, Quot.sound, Classical.choice].
+        f606af160664c5a10952e9a957b100a1cd45bbeb; proved via erdos_503_finite_and_card_le using
+        only [propext, Quot.sound, Classical.choice].
+    - source: "Blokhuis (1984), CWI Tract 7 (finiteness + cardinality bound)"
+      lean: "Erdos503.erdos_503_finite_and_upper_bound"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Strengthened companion theorem explicitly establishing A.Finite alongside
+        A.ncard <= (n + 2).choose 2 for every isosceles subset A of R^n, ruling out the
+        vacuous Set.ncard = 0 case for infinite sets.
 
 acknowledgements: >-
   Built on Lean 4, Mathlib, the PalomarTemplate starter repository, and statement definitions

@@ -37,4 +37,10 @@ theorem erdos_503.variants.upper_bound (n : ℕ) :
     ∀ m ∈ {(A.ncard) | (A : Set (ℝ^n)) (hA : A.IsIsosceles)}, m ≤ (n + 2).choose 2 :=
   erdos_503_upper_bound_proved n
 
+/-- Strengthened companion statement establishing finiteness alongside the cardinality bound,
+ruling out the vacuous `Set.ncard = 0` branch for infinite sets. -/
+theorem erdos_503_finite_and_upper_bound (n : ℕ) (A : Set (ℝ^n)) (hA : A.IsIsosceles) :
+    A.Finite ∧ A.ncard ≤ (n + 2).choose 2 :=
+  erdos_503_finite_and_card_le n A hA
+
 end Erdos503
