@@ -1,0 +1,141 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 503: Blokhuis's Upper Bound for Isosceles Sets in ℝⁿ (1984) in Lean 4"
+  description: >-
+    A complete, sorry-free Lean 4 / Mathlib formalization of A. Blokhuis's (1984) upper bound
+    for Erdős Problem 503: every isosceles subset A of R^n (where every three distinct points
+    form an isosceles triangle) has cardinality at most (n + 2).choose 2. This matches
+    Set.Triplewise, IsIsosceles, Set.IsIsosceles, and Erdos503.erdos_503.variants.upper_bound
+    from google-deepmind/formal-conjectures verbatim in namespace and type. The 352-line proof
+    combines a quadratic-moment linear-independence bound for Euclidean and spherical two-distance
+    sets with Gallai's (1967) theorem on rainbow-triangle-free edge colorings and induction on
+    cardinality via orthogonal direction subspaces and cospherical homogeneous blocks.
+  authors:
+    - name: "Eonwoo Yoo"
+      github: "yooeonwoo"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Eonwoo Yoo"
+      github: "yooeonwoo"
+
+classification:
+  arxiv: ["math.CO", "math.MG"]
+  msc2020: ["52C10", "05D05", "51K05"]
+
+sources:
+  - title: "Few-distance sets"
+    authors:
+      - "Aart Blokhuis"
+    id: "CWI-Tract-7-Blokhuis-1984"
+    type: "book"
+    location: "https://ir.cwi.nl/pub/13142"
+    relationship: "formalizes"
+    note: >-
+      CWI Tract 7, Centrum voor Wiskunde en Informatica, Amsterdam, 1984, iv+70 pp. Establishes
+      the general upper bound |A| <= (n + 2).choose 2 for isosceles point sets in R^n via
+      two-distance polynomial bounds and Gallai decomposition into orthogonal cospherical blocks.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Transitiv orientierbare Graphen"
+    authors:
+      - "Tibor Gallai"
+    id: "doi:10.1007/BF02020961"
+    type: "paper"
+    location: "https://doi.org/10.1007/BF02020961"
+    relationship: "background"
+    note: >-
+      Acta Math. Acad. Sci. Hungar. 18 (1967), 25-66. Provides the rainbow-triangle-free
+      decomposition principle used to split a non-two-distance isosceles set into a homogeneous
+      cospherical block and its complement.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Erdős Problem 503"
+    authors:
+      - "Thomas Bloom"
+    id: "Erdos-Problem-503"
+    type: "website"
+    location: "https://www.erdosproblems.com/503"
+    relationship: "background"
+    note: >-
+      Erdős Problems database entry for Problem 503 recording Blokhuis's general upper bound
+      (n + 2).choose 2 on isosceles subsets of R^n.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/ErdosProblems/503.lean"
+    relationship: "builds-on"
+    note: >-
+      The definitions and theorem declaration Erdos503.erdos_503.variants.upper_bound match
+      google-deepmind/formal-conjectures commit f606af160664c5a10952e9a957b100a1cd45bbeb verbatim.
+
+status:
+  scope: >-
+    Proves Erdos503.erdos_503.variants.upper_bound in full for all n : Nat without sorry,
+    native_decide, or custom axioms: every isosceles subset A of R^n satisfies
+    A.ncard <= (n + 2).choose 2.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gpt-6.2-astra", "gemini-4-neon"]
+      framework: "AI-assisted Lean 4 formalization"
+      tool_setup: >-
+        Single-phase Lean 4 formalization under human direction:
+        GPT-6.2 Astra formalized the complete 352-line proof from scratch in Lean 4 / Mathlib
+        using quadratic-moment injectivity for Euclidean and spherical two-distance sets, Gallai's
+        homogeneous-block lemma for rainbow-triangle-free colorings, and orthogonal cospherical
+        subspace induction; coordination, proof blueprint, originality audit, upstream statement
+        verification, Lean 4.35.0-rc2 packaging, and independent verification by Eonwoo Yoo with
+        Gemini 4 Neon.
+      cost:
+        wall_time: "completed on 2026-11-29"
+        spend_usd: "subscription-based"
+        hardware: "Apple Silicon Mac and GitHub Actions"
+      prompting_notes: >-
+        Human maintainer supplied the upstream Formal Conjectures statement and the Blokhuis /
+        Gallai orthogonal decomposition architecture, enforced strict originality, zero-sorry, and
+        standard-axiom constraints, audited exact statement correspondence with
+        google-deepmind/formal-conjectures, and ran independent kernel and comparator checks.
+  spend_usd: "subscription-based"
+  notes: >-
+    Developed with AI assistance under human direction and verified mechanically by Lean 4,
+    leanchecker, and Palomar Comparator (Lean, NanoDa, and con-ron).
+
+fidelity:
+  divergences: >-
+    The definitions Set.Triplewise, IsIsosceles, Set.IsIsosceles, and theorem declaration
+    Erdos503.erdos_503.variants.upper_bound match google-deepmind/formal-conjectures commit
+    f606af160664c5a10952e9a957b100a1cd45bbeb verbatim in namespace and type. No hypotheses were
+    added, strengthened, or weakened.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Eonwoo Yoo (statement fidelity audit, packaging, and mechanical verification)"
+  notes: >-
+    Self-assessed by the submitting maintainer and verified mechanically with Lean 4 kernel
+    checks, leanchecker, standard-axiom audit, and Palomar Comparator (Lean, NanoDa, and
+    con-ron). No independent human domain-expert mathematical referee has reviewed the proof.
+
+alignment:
+  namespace: "Erdos503"
+  statements:
+    - source: "Blokhuis (1984) / FormalConjectures ErdosProblems/503.lean"
+      lean: "Erdos503.erdos_503.variants.upper_bound"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Exact type signature and declaration name of Erdos503.erdos_503.variants.upper_bound from
+        FormalConjectures/ErdosProblems/503.lean at commit
+        f606af160664c5a10952e9a957b100a1cd45bbeb; proved unconditionally using only
+        [propext, Quot.sound, Classical.choice].
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, the PalomarTemplate starter repository, and statement definitions
+  from Google DeepMind's Formal Conjectures repository (Apache-2.0).
